@@ -1,4 +1,8 @@
-const { Product, ProductVariant } = require("../models");
+const {
+  Product,
+  ProductVariant,
+  ProductImage,
+} = require("../models");
 
 // GET ALL PRODUCTS
 const getAllProducts = async (req, res) => {
@@ -22,8 +26,27 @@ const getAllProducts = async (req, res) => {
           as: "variants",
           attributes: ["id", "size", "color", "stock"],
         },
+        {
+          model: ProductImage,
+          as: "images",
+          attributes: [
+            "id",
+            "color",
+            "image_url",
+            "alt_text",
+            "is_primary",
+            "sort_order",
+          ],
+        },
       ],
-      order: [["created_at", "DESC"]],
+      order: [
+        ["created_at", "DESC"],
+        [
+          { model: ProductImage, as: "images" },
+          "sort_order",
+          "ASC",
+        ],
+      ],
     });
 
     return res.status(200).json({
@@ -64,6 +87,25 @@ const getProductById = async (req, res) => {
           as: "variants",
           attributes: ["id", "size", "color", "stock"],
         },
+        {
+          model: ProductImage,
+          as: "images",
+          attributes: [
+            "id",
+            "color",
+            "image_url",
+            "alt_text",
+            "is_primary",
+            "sort_order",
+          ],
+        },
+      ],
+      order: [
+        [
+          { model: ProductImage, as: "images" },
+          "sort_order",
+          "ASC",
+        ],
       ],
     });
 

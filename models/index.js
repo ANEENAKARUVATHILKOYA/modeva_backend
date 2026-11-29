@@ -1,10 +1,11 @@
-
 const User = require("./User");
 const Product = require("./Product");
 const ProductVariant = require("./ProductVariant");
+const ProductImage = require("./ProductImage");
 const CartItem = require("./CartItem");
 const Order = require("./Order");
 const OrderItem = require("./OrderItem");
+
 
 // Product relationships
 Product.hasMany(ProductVariant, {
@@ -14,6 +15,18 @@ Product.hasMany(ProductVariant, {
 });
 
 ProductVariant.belongsTo(Product, {
+  foreignKey: "product_id",
+  as: "product",
+});
+
+// Product and product image relationships
+Product.hasMany(ProductImage, {
+  foreignKey: "product_id",
+  as: "images",
+  onDelete: "CASCADE",
+});
+
+ProductImage.belongsTo(Product, {
   foreignKey: "product_id",
   as: "product",
 });
@@ -76,6 +89,7 @@ module.exports = {
   User,
   Product,
   ProductVariant,
+  ProductImage,
   CartItem,
   Order,
   OrderItem,

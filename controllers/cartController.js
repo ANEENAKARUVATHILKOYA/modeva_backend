@@ -1,4 +1,3 @@
-
 const { CartItem, ProductVariant, Product } = require("../models");
 
 // ADD PRODUCT TO CART

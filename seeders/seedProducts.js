@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const { sequelize, connectDB } = require("../config/db");
